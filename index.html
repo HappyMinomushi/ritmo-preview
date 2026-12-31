@@ -411,6 +411,9 @@ footer svg{width:25px;margin:0}
 .form-field textarea{resize:vertical;min-height:170px}
 .form-field input::placeholder,.form-field textarea::placeholder{color:#788589}
 .form-field :is(input,select,textarea):focus{outline:2px solid var(--teal);outline-offset:1px}
+#inquiry-form :is(input,select,textarea):disabled{cursor:not-allowed;opacity:1}
+#inquiry-form textarea:disabled{resize:none}
+#inquiry-form .form-field :is(input,select,textarea):disabled{background:#f2f1eb;color:#687d83}
 .field-note,.form-note{font-size:12px;line-height:1.8;color:#596e74;font-weight:500;margin-top:8px}
 .submit-wrap{text-align:center;margin-top:33px}
 .submit-btn{width:min(310px,100%);font-weight:800}
@@ -717,7 +720,7 @@ body[editing] #blog .feed-content iframe{pointer-events:none}
  .class-trial .sub-btn,.trial-btn-stack .sub-btn{justify-self:start;width:100%;max-width:100%;white-space:normal}
 }
 
-/* v0.32 · front-door information, shared margin and editorial spacing */
+/* v0.33 · inquiry form temporarily disabled; shared layout unchanged */
 #page-home{--home-width:min(86vw,1080px);--home-gap:clamp(52px,8vw,112px);--home-heading:clamp(26px,3.3vw,42px);--home-body:clamp(14px,1.28vw,17px)}
 #page-home .hero{width:var(--home-width);grid-template-columns:minmax(0,1fr) minmax(0,.96fr);gap:clamp(25px,4.5vw,64px);margin:clamp(24px,3.2vw,47px) auto var(--home-gap);align-items:center}
 #page-home .copy{padding:0;min-width:0}
@@ -1021,21 +1024,18 @@ body[editing] #blog .feed-content iframe{pointer-events:none}
 <div class="btn-stack"><button type="button" class="sub-btn line-btn" data-line data-ritmo-text="公式LINEで質問する" data-ritmo-index="88">LINEで相談</button><a class="sub-btn outline-btn" href="#inquiry-form" data-ritmo-text="お問い合わせ・フォームへのリンク" data-ritmo-index="158">お問い合わせフォーム</a></div>
 </div></div>
 <div class="sub-block form-wrap"><div class="sub-section-title"><h2 data-ritmo-text="フォーム・見出し" data-ritmo-index="90">お問い合わせフォーム</h2></div>
-<p data-ritmo-text="フォーム・案内" data-ritmo-index="91" class="body-copy">必須の項目をご入力ください。</p>
-<form id="inquiry-form" autocomplete="on" action="https://formsubmit.co/minoflanflan@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="【スタジオ・リトモ】お問い合わせ（送信テスト）">
-<input type="hidden" name="_template" value="table">
-<input type="text" name="_honey" aria-hidden="true" tabindex="-1" autocomplete="off" style="display:none">
-<div class="form-field"><label for="inquiry-name"><span data-ritmo-text="フォーム・名前ラベル" data-ritmo-index="92">お名前（氏名）</span><span class="required">必須</span></label><input type="text" id="inquiry-name" name="name" autocomplete="name" required placeholder="例：山田 花子"></div>
-<div class="form-field"><label for="inquiry-kana"><span data-ritmo-text="フォーム・フリガナラベル" data-ritmo-index="159">フリガナ</span><span class="required">必須</span></label><input type="text" id="inquiry-kana" name="kana" required placeholder="例：ヤマダ ハナコ"></div>
-<div class="form-field"><label for="inquiry-email"><span data-ritmo-text="フォーム・メールラベル" data-ritmo-index="93">メールアドレス</span><span class="required">必須</span></label><input type="email" id="inquiry-email" name="email" autocomplete="email" required placeholder="example@email.com"><p class="field-note">こちらのアドレスに返信いたします。</p></div>
-<div class="form-field"><label for="inquiry-topic"><span data-ritmo-text="フォーム・質問内容ラベル" data-ritmo-index="94">お問い合わせの種類</span><span class="required">必須</span></label><select id="inquiry-topic" name="topic" required><option value="" selected disabled>選択してください</option><option>レッスンについて</option><option>体験レッスンについて</option><option>その他</option></select></div>
-<div class="form-field"><label for="inquiry-age"><span data-ritmo-text="フォーム・学年年齢ラベル" data-ritmo-index="160">レッスンをご希望の方の学年・年齢</span><span class="optional">任意</span></label><input id="inquiry-age" name="age" type="text" placeholder="例：小学3年生、成人"></div>
-<div class="form-field"><label for="inquiry-experience"><span data-ritmo-text="フォーム・楽器経験ラベル" data-ritmo-index="161">ピアノ・楽器の経験</span><span class="optional">任意</span></label><select id="inquiry-experience" name="experience"><option value="" selected>選択してください</option><option>はじめて</option><option>ふだん弾いている</option><option>ブランクがある</option></select></div>
-<div class="form-field"><label for="inquiry-body"><span data-ritmo-text="フォーム・本文ラベル" data-ritmo-index="95">ご自由にお書きください</span><span class="optional">任意</span></label><textarea id="inquiry-body" name="message" rows="7" placeholder="ご質問・ご相談の内容をお書きください。"></textarea></div>
-<label class="consent" for="inquiry-consent"><input type="checkbox" id="inquiry-consent" name="consent" required><span><span data-ritmo-text="フォーム・個人情報の同意" data-ritmo-index="162">回答いただいた情報は、お問い合わせへのお返事のためにだけ使います。</span> <span class="required">同意必須</span></span></label>
-<p class="form-note" data-ritmo-text="フォーム・注意事項" data-ritmo-index="96">※ 現在はメール送信のテスト中です。本名などの実際の個人情報は入力せず、ダミー情報でお試しください。入力内容は外部サービス FormSubmit を経由してテスト用の受信先に送られます。</p>
-<div class="submit-wrap"><button type="submit" class="sub-btn submit-btn" id="inquiry-submit" disabled>送信する <span aria-hidden="true">→</span></button><p id="inquiry-status" role="status" aria-live="polite"></p></div>
+<p data-ritmo-text="フォーム・案内" data-ritmo-index="91" class="body-copy">現在、お問い合わせフォームはテスト中のためご利用いただけません。ご質問・体験レッスンのご予約は公式LINEからお願いいたします。</p>
+<form id="inquiry-form" autocomplete="off" aria-describedby="inquiry-status">
+<div class="form-field"><label for="inquiry-name"><span data-ritmo-text="フォーム・名前ラベル" data-ritmo-index="92">お名前（氏名）</span><span class="required">必須</span></label><input disabled type="text" id="inquiry-name" name="name" autocomplete="name" required placeholder="例：山田 花子"></div>
+<div class="form-field"><label for="inquiry-kana"><span data-ritmo-text="フォーム・フリガナラベル" data-ritmo-index="159">フリガナ</span><span class="required">必須</span></label><input disabled type="text" id="inquiry-kana" name="kana" required placeholder="例：ヤマダ ハナコ"></div>
+<div class="form-field"><label for="inquiry-email"><span data-ritmo-text="フォーム・メールラベル" data-ritmo-index="93">メールアドレス</span><span class="required">必須</span></label><input disabled type="email" id="inquiry-email" name="email" autocomplete="email" required placeholder="example@email.com"><p class="field-note">こちらのアドレスに返信いたします。</p></div>
+<div class="form-field"><label for="inquiry-topic"><span data-ritmo-text="フォーム・質問内容ラベル" data-ritmo-index="94">お問い合わせの種類</span><span class="required">必須</span></label><select disabled id="inquiry-topic" name="topic" required><option value="" selected disabled>選択してください</option><option>レッスンについて</option><option>体験レッスンについて</option><option>その他</option></select></div>
+<div class="form-field"><label for="inquiry-age"><span data-ritmo-text="フォーム・学年年齢ラベル" data-ritmo-index="160">レッスンをご希望の方の学年・年齢</span><span class="optional">任意</span></label><input disabled id="inquiry-age" name="age" type="text" placeholder="例：小学3年生、成人"></div>
+<div class="form-field"><label for="inquiry-experience"><span data-ritmo-text="フォーム・楽器経験ラベル" data-ritmo-index="161">ピアノ・楽器の経験</span><span class="optional">任意</span></label><select disabled id="inquiry-experience" name="experience"><option value="" selected>選択してください</option><option>はじめて</option><option>ふだん弾いている</option><option>ブランクがある</option></select></div>
+<div class="form-field"><label for="inquiry-body"><span data-ritmo-text="フォーム・本文ラベル" data-ritmo-index="95">ご自由にお書きください</span><span class="optional">任意</span></label><textarea disabled id="inquiry-body" name="message" rows="7" placeholder="ご質問・ご相談の内容をお書きください。"></textarea></div>
+<label class="consent" for="inquiry-consent"><input disabled type="checkbox" id="inquiry-consent" name="consent" required><span><span data-ritmo-text="フォーム・個人情報の同意" data-ritmo-index="162">回答いただいた情報は、お問い合わせへのお返事のためにだけ使います。</span> <span class="required">同意必須</span></span></label>
+<p class="form-note" data-ritmo-text="フォーム・注意事項" data-ritmo-index="96">※ フォームへの入力・送信は現在停止しています。</p>
+<div class="submit-wrap"><button type="button" class="sub-btn submit-btn" id="inquiry-submit" disabled>送信する <span aria-hidden="true">→</span></button><p id="inquiry-status" role="status" aria-live="polite">現在ご利用いただけません。</p></div>
 </form></div></section></main>
 <footer id="contact"><a href="#top"><img data-asset="pic1" alt="トップへ" width="1800" height="464" decoding="async" loading="lazy"></a><div><a id="mail"><svg viewBox="0 0 30 30"><rect x="2" y="5" width="26" height="20" rx="3"/><path d="m3 7 12 10L27 7"/></svg></a><a id="ig" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 30 30"><rect x="2" y="2" width="26" height="26" rx="7"/><circle cx="15" cy="15" r="6"/><circle cx="23" cy="7" r="1"/></svg></a><a id="twitter" target="_blank" rel="noopener noreferrer" aria-label="X（旧Twitter）"><svg viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M3.2 3h6.9l16.7 24h-6.9L3.2 3Z" stroke-width="1.8"/><path d="M26.5 3L17.2 13.3M12.7 16.7 3.5 27" stroke-width="2.3"/></svg></a></div></footer>
 <dialog><h2></h2><p>ただいま準備中です。</p><form method="dialog"><button>閉じる</button></form></dialog>
@@ -1286,27 +1286,9 @@ document.addEventListener('click',e=>{
 function routeLocation(){const h=location.hash.slice(1);showRoute(routeFor(h)||'home',h||null,false)}
 if(!window.frameElement){addEventListener('popstate',routeLocation);addEventListener('hashchange',routeLocation)}
 routeLocation()
-const inquiry=document.querySelector('#inquiry-form'),send=document.querySelector('#inquiry-submit'),formStatus=document.querySelector('#inquiry-status')
-function checkInquiry(){
- const valid=inquiry.checkValidity()&&Array.from(inquiry.querySelectorAll('input[required]:not([type=checkbox]),textarea[required]')).every(x=>x.value.trim().length>0)
- send.disabled=!valid
- return valid
-}
-inquiry.addEventListener('input',()=>{formStatus.textContent='';checkInquiry()})
-inquiry.addEventListener('change',checkInquiry)
-inquiry.addEventListener('submit',e=>{
- if(!checkInquiry()){e.preventDefault();inquiry.reportValidity();return}
- if(document.body.hasAttribute('editing')){
-  e.preventDefault();formStatus.textContent='編集モードです。閲覧用HTMLをWebサーバー経由で開いて送信をお試しください。';return
- }
- if(!/^https?:$/.test(location.protocol)){
-  e.preventDefault();formStatus.textContent='メール送信はWebサーバー経由で開いた閲覧用ページでお試しください（HTMLファイルの直接表示では送信できません）。';return
- }
- // Leave reCAPTCHA enabled. FormSubmit handles the first-time activation and receipt page.
- formStatus.textContent='送信サービスに接続します。初回は受信先で有効化が必要です。'
-})
-window.addEventListener('pageshow',checkInquiry)
-checkInquiry()
+// Inquiry form is temporarily unavailable. No recipient or external submission endpoint is configured.
+const inquiry=document.querySelector('#inquiry-form')
+inquiry.addEventListener('submit',e=>e.preventDefault())
 
 function initRitmoFeeds(){
  const note=document.querySelector('#blog .note-window')
